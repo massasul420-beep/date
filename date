@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Go on a date with me? ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: -webkit-fill-available;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top left, #2b1055, #7597de);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+      text-align: center;
+      position: relative;
+    }
+
+    .bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      z-index: 1;
+    }
+
+    .circle-1 {
+      width: 250px;
+      height: 250px;
+      background: #ff4b6e;
+      top: 10%;
+      left: -10%;
+      animation: float 6s ease-in-out infinite alternate;
+    }
+
+    .circle-2 {
+      width: 200px;
+      height: 200px;
+      background: #8a2be2;
+      bottom: 10%;
+      right: -10%;
+      animation: float 8s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(30px); }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 35px 25px;
+      border-radius: 28px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      width: 88%;
+      max-width: 360px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .heart-wrapper {
+      width: 130px;
+      height: 130px;
+      margin: 0 auto 15px auto;
+      position: relative;
+    }
+
+    .heart-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 10px 20px rgba(255, 75, 110, 0.6));
+      animation: heartbeat 1.4s infinite ease-in-out;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.12); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.08); }
+    }
+
+    h1 {
+      color: #ffffff;
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 25px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .btn-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      min-height: 55px;
+      position: relative;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      outline: none;
+      user-select: none;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #ff4b6e, #ff758c);
+      color: white;
+      box-shadow: 0 8px 20px rgba(255, 75, 110, 0.5);
+      transform: scale(1);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-yes:active {
+      transform: scale(0.95);
+    }
+
+    .btn-no {
+      background: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(5px);
+      position: absolute;
+      transition: all 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+      z-index: 99;
+    }
+
+    .success-screen {
+      display: none;
+      animation: fadeIn 0.6s ease-in-out forwards;
+    }
+
+    .success-screen h2 {
+      color: #ffffff;
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      text-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+    }
+
+    .success-screen p {
+      color: #f1f1f1;
+      font-size: 1.1rem;
+      line-height: 1.4;
+    }
+
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      animation: fall 3s linear forwards;
+      z-index: 10;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-circle circle-1"></div>
+  <div class="bg-circle circle-2"></div>
+
+  <div class="card">
+    <div class="heart-wrapper">
+      <svg class="heart-svg" viewBox="0 0 100 100">
+        <path d="M 50,30 C 60,10 90,10 90,38 C 90,60 50,85 50,85 C 50,85 10,60 10,38 C 10,10 40,10 50,30 Z" fill="#ff4b6e" />
+        <line x1="5" y1="95" x2="85" y2="15" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+        <polygon points="85,15 72,18 82,28" fill="#ffffff" />
+        <line x1="5" y1="95" x2="12" y2="85" stroke="#ff4b6e" stroke-width="3" />
+        <line x1="10" y1="100" x2="17" y2="90" stroke="#ff4b6e" stroke-width="3" />
+      </svg>
+    </div>
+
+    <div id="questionView">
+      <h1>Will you go on a date with me?</h1>
+      <div class="btn-container">
+        <button class="btn btn-yes" id="yesBtn">Yes!</button>
+        <button class="btn btn-no" id="noBtn">No</button>
+      </div>
+    </div>
+
+    <div class="success-screen" id="successView">
+      <h2>Yay! 🎉❤️</h2>
+      <p>It's a date! Pick a day and let me know!</p>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const questionView = document.getElementById('questionView');
+    const successView = document.getElementById('successView');
+
+    function setInitialNoPosition() {
+      noBtn.style.left = '55%';
+      noBtn.style.top = '0px';
+    }
+    setInitialNoPosition();
+
+    function moveNoButton() {
+      const padding = 20;
+      const btnWidth = noBtn.offsetWidth;
+      const btnHeight = noBtn.offsetHeight;
+
+      const maxX = window.innerWidth - btnWidth - padding;
+      const maxY = window.innerHeight - btnHeight - padding;
+
+      const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+      const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = `${randomX}px`;
+      noBtn.style.top = `${randomY}px`;
+    }
+
+    noBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    noBtn.addEventListener('mouseover', moveNoButton);
+
+    document.addEventListener('touchmove', (e) => {
+      const touch = e.touches[0];
+      const rect = noBtn.getBoundingClientRect();
+      
+      const distanceX = Math.abs(touch.clientX - (rect.left + rect.width / 2));
+      const distanceY = Math.abs(touch.clientY - (rect.top + rect.height / 2));
+
+      if (distanceX < 60 && distanceY < 60) {
+        moveNoButton();
+      }
+    });
+
+    yesBtn.addEventListener('click', () => {
+      questionView.style.display = 'none';
+      noBtn.style.display = 'none';
+      successView.style.display = 'block';
+      spawnConfetti();
+    });
+
+    function spawnConfetti() {
+      const colors = ['#ff4b6e', '#ffffff', '#8a2be2', '#ff758c'];
+      for (let i = 0; i < 40; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+        particle.style.left = Math.random() * 100 + 'vw';
+        particle.style.top = '-10px';
+        particle.style.width = Math.random() * 8 + 6 + 'px';
+        particle.style.height = Math.random() * 8 + 6 + 'px';
+        particle.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        particle.style.animationDuration = Math.random() * 2 + 1.5 + 's';
+        document.body.appendChild(particle);
+
+        setTimeout(() => particle.remove(), 3500);
+      }
+    }
+  </script>
+</body>
+</html>
